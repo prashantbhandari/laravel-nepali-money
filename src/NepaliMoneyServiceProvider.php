@@ -17,9 +17,6 @@ class NepaliMoneyServiceProvider extends PackageServiceProvider
          */
         $package
             ->name('laravel-nepali-money')
-            ->hasConfigFile()
-            ->hasViews()
-            ->hasMigration('create_laravel_nepali_money_table')
-            ->hasCommand(NepaliMoneyCommand::class);
+            ->hasConfigFile();
     }
 }
