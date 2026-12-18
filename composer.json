@@ -1,17 +1,17 @@
 {
-    "name": ":vendor_slug/:package_slug",
-    "description": ":package_description",
+    "name": "prashantbhandari/laravel-nepali-money",
+    "description": "Format Nepali Rupee (NPR) amounts in Laravel with lakh/crore grouping and Devanagari digits.",
     "keywords": [
-        ":vendor_name",
+        "PrashantBhandari",
         "laravel",
-        ":package_slug"
+        "laravel-nepali-money"
     ],
-    "homepage": "https://github.com/:vendor_slug/:package_slug",
+    "homepage": "https://github.com/prashantbhandari/laravel-nepali-money",
     "license": "MIT",
     "authors": [
         {
-            "name": ":author_name",
-            "email": "author@domain.com",
+            "name": "Prashant Bhandari",
+            "email": "prashantbhandari893@gmail.com",
             "role": "Developer"
         }
     ],
@@ -30,18 +30,17 @@
         "pestphp/pest-plugin-laravel": "^4.0",
         "phpstan/extension-installer": "^1.4",
         "phpstan/phpstan-deprecation-rules": "^2.0",
-        "phpstan/phpstan-phpunit": "^2.0",
-        "spatie/laravel-ray": "^1.35"
+        "phpstan/phpstan-phpunit": "^2.0"
     },
     "autoload": {
         "psr-4": {
-            "VendorName\\Skeleton\\": "src/",
-            "VendorName\\Skeleton\\Database\\Factories\\": "database/factories/"
+            "PrashantBhandari\\NepaliMoney\\": "src/",
+            "PrashantBhandari\\NepaliMoney\\Database\\Factories\\": "database/factories/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "VendorName\\Skeleton\\Tests\\": "tests/",
+            "PrashantBhandari\\NepaliMoney\\Tests\\": "tests/",
             "Workbench\\App\\": "workbench/app/"
         }
     },
@@ -63,10 +62,10 @@
     "extra": {
         "laravel": {
             "providers": [
-                "VendorName\\Skeleton\\SkeletonServiceProvider"
+                "PrashantBhandari\\NepaliMoney\\NepaliMoneyServiceProvider"
             ],
             "aliases": {
-                "Skeleton": "VendorName\\Skeleton\\Facades\\Skeleton"
+                "NepaliMoney": "PrashantBhandari\\NepaliMoney\\Facades\\NepaliMoney"
             }
         }
     },
