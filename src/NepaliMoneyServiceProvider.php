@@ -2,7 +2,6 @@
 
 namespace PrashantBhandari\NepaliMoney;
 
-use PrashantBhandari\NepaliMoney\Commands\NepaliMoneyCommand;
 use Spatie\LaravelPackageTools\Package;
 use Spatie\LaravelPackageTools\PackageServiceProvider;
 
