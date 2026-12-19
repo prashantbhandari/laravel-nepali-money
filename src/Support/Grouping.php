@@ -11,14 +11,16 @@ final class Grouping
      * Format integer paisa as rupees with lakh/crore grouping.
      *
      * The last three rupee digits form one group; every group before that has
-     * two digits (1,23,45,678.00). Always renders two decimal places.
+     * two digits (1,23,45,678.00). Renders two decimal places, unless
+     * $trimZeroPaisa is set and the paisa part is zero (1,23,45,678).
      *
      * Note: the argument is paisa, not rupees (100000 => "1,000.00").
      *
      * @param  int  $paisa  Amount in paisa; may be negative.
+     * @param  bool  $trimZeroPaisa  Omit ".00" for whole-rupee amounts; non-zero paisa is always shown.
      * @return string e.g. "1,23,45,678.00" or "-1,23,456.00".
      */
-    public static function format(int $paisa): string
+    public static function format(int $paisa, bool $trimZeroPaisa = false): string
     {
         $negative = $paisa < 0;
 
@@ -42,6 +44,12 @@ final class Grouping
             $rupees = $head.','.$tail;
         }
 
-        return ($negative ? '-' : '').$rupees.'.'.$decimals;
+        $sign = $negative ? '-' : '';
+
+        if ($trimZeroPaisa && $decimals === '00') {
+            return $sign.$rupees;
+        }
+
+        return $sign.$rupees.'.'.$decimals;
     }
 }
