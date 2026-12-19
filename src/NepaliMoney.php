@@ -19,13 +19,15 @@ class NepaliMoney
      *
      * @param  int|string  $amount  Amount in rupees, e.g. 1234567, "1234567.5" or "1,234.50".
      * @param  bool  $devanagari  Render digits in Devanagari (१,२३,४५६.००) instead of ASCII.
+     * @param  bool  $trimZeroPaisa  Omit ".00" when the amount is whole rupees ("1234.00" => "1,234");
+     *                               non-zero paisa is always shown ("1234.5" => "1,234.50").
      * @return string e.g. "12,34,567.50".
      *
      * @throws \InvalidArgumentException If a string amount is invalid.
      */
-    public static function format(int|string $amount, bool $devanagari = false): string
+    public static function format(int|string $amount, bool $devanagari = false, bool $trimZeroPaisa = false): string
     {
-        $formatted = Grouping::format(Amount::parse($amount));
+        $formatted = Grouping::format(Amount::parse($amount), $trimZeroPaisa);
 
         return $devanagari ? Digits::toDevanagari($formatted) : $formatted;
     }
