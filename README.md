@@ -5,7 +5,7 @@
 [![Code Style](https://img.shields.io/github/actions/workflow/status/prashantbhandari/laravel-nepali-money/fix-php-code-style-issues.yml?branch=main&label=code%20style&style=flat-square)](https://github.com/prashantbhandari/laravel-nepali-money/actions?query=workflow%3A"Fix+PHP+code+style+issues"+branch%3Amain)
 [![Total Downloads](https://img.shields.io/packagist/dt/prashantbhandari/laravel-nepali-money.svg?style=flat-square)](https://packagist.org/packages/prashantbhandari/laravel-nepali-money)
 
-Format Nepali Rupee (NPR) amounts in Laravel with lakh/crore grouping and optional Devanagari digits.
+Format Nepali Rupee (NPR) amounts in Laravel with lakh/crore grouping, optional Devanagari digits and the amount in Nepali words.
 
 ```php
 use NepaliMoney;
@@ -46,7 +46,7 @@ NepaliMoney::format(-123456);      // "-1,23,456.00"
 
 ### Accepted input
 
-`format()` accepts an `int` or a `string`, given in **rupees**:
+`format()` and `words()` accept an `int` or a `string`, given in **rupees**:
 
 - An `int` is whole rupees: `1500` means रु 1,500.
 - A `string` may include up to two decimal places, thousands commas, surrounding whitespace and a leading minus sign.
@@ -63,6 +63,7 @@ A string with more than two decimal places, or anything that isn't a number, thr
 
 ```php
 NepaliMoney::format('12.345');     // throws InvalidArgumentException
+NepaliMoney::words('abc');         // throws InvalidArgumentException
 ```
 
 ### Devanagari digits
@@ -93,7 +94,14 @@ NepaliMoney::words(0);            // "शून्य रुपैयाँ म�
 NepaliMoney::words(-25);          // "ऋण पच्चीस रुपैयाँ मात्र"
 ```
 
-Scale words: सय, हजार, लाख, करोड, अर्ब, खर्ब, नील, पद्म.
+Scale words: सय, हजार, लाख, करोड, अर्ब, खर्ब, नील, पद्म. Each number from 1 to 99 has its own word in Nepali, so the words always read naturally (for example, छपन्न for 56, not "पचास छ").
+
+How the words are built:
+
+- Groups that are zero are skipped: `100005` is "एक लाख पाँच रुपैयाँ मात्र".
+- Zero paisa is left out, and so are zero rupees when there is paisa: `'0.05'` is "पाँच पैसा मात्र".
+- Zero is "शून्य रुपैयाँ मात्र".
+- A negative amount starts with "ऋण" (minus).
 
 The words end with "मात्र" ("only") by default, as on cheques and receipts. Pass `matra: false` to leave it out:
 
@@ -109,6 +117,7 @@ NepaliMoney::words('123456.50', matra: false);  // "एक लाख तेइ�
 use PrashantBhandari\NepaliMoney\NepaliMoney;
 
 NepaliMoney::format(12345678);  // "1,23,45,678.00"
+NepaliMoney::words(12345678);   // "एक करोड तेइस लाख पैंतालीस हजार छ सय अठहत्तर रुपैयाँ मात्र"
 ```
 
 ## Testing
