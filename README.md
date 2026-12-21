@@ -13,6 +13,7 @@ use NepaliMoney;
 NepaliMoney::format(12345678);                  // "1,23,45,678.00"
 NepaliMoney::format(123456, devanagari: true);  // "१,२३,४५६.००"
 NepaliMoney::format(1500, trimZeroPaisa: true); // "1,500"
+NepaliMoney::words('123456.50');                // "एक लाख तेइस हजार चार सय छपन्न रुपैयाँ पचास पैसा मात्र"
 ```
 
 Amounts are never handled as floats. Every input is parsed into an integer number of paisa first, so there are no rounding errors.
@@ -80,9 +81,29 @@ NepaliMoney::format('1500.75', trimZeroPaisa: true);                  // "1,500.
 NepaliMoney::format(1500, devanagari: true, trimZeroPaisa: true);     // "१,५००"
 ```
 
+### Amount in words
+
+`words()` writes an amount in Nepali words. It accepts the same input as `format()`.
+
+```php
+NepaliMoney::words('123456.50');  // "एक लाख तेइस हजार चार सय छपन्न रुपैयाँ पचास पैसा मात्र"
+NepaliMoney::words(12345678);     // "एक करोड तेइस लाख पैंतालीस हजार छ सय अठहत्तर रुपैयाँ मात्र"
+NepaliMoney::words('0.05');       // "पाँच पैसा मात्र"
+NepaliMoney::words(0);            // "शून्य रुपैयाँ मात्र"
+NepaliMoney::words(-25);          // "ऋण पच्चीस रुपैयाँ मात्र"
+```
+
+Scale words: सय, हजार, लाख, करोड, अर्ब, खर्ब, नील, पद्म.
+
+The words end with "मात्र" ("only") by default, as on cheques and receipts. Pass `matra: false` to leave it out:
+
+```php
+NepaliMoney::words('123456.50', matra: false);  // "एक लाख तेइस हजार चार सय छपन्न रुपैयाँ पचास पैसा"
+```
+
 ### Without the facade
 
-`format()` is a static method, so you can also call the class directly:
+`format()` and `words()` are static methods, so you can also call the class directly:
 
 ```php
 use PrashantBhandari\NepaliMoney\NepaliMoney;

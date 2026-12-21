@@ -5,6 +5,7 @@ namespace PrashantBhandari\NepaliMoney;
 use PrashantBhandari\NepaliMoney\Support\Amount;
 use PrashantBhandari\NepaliMoney\Support\Digits;
 use PrashantBhandari\NepaliMoney\Support\Grouping;
+use PrashantBhandari\NepaliMoney\Support\Words\NepaliWords;
 
 /**
  * Formats Nepali rupee (NPR) amounts.
@@ -30,5 +31,22 @@ class NepaliMoney
         $formatted = Grouping::format(Amount::parse($amount), $trimZeroPaisa);
 
         return $devanagari ? Digits::toDevanagari($formatted) : $formatted;
+    }
+
+    /**
+     * Write a rupee amount in Nepali words.
+     *
+     * The input is parsed to integer paisa first (see Amount::parse), so no
+     * floating-point arithmetic is involved.
+     *
+     * @param  int|string  $amount  Amount in rupees, e.g. 123456 or "123456.50".
+     * @param  bool  $matra  End with "मात्र" ("only"); pass false to leave it out.
+     * @return string e.g. "एक लाख तेइस हजार चार सय छपन्न रुपैयाँ पचास पैसा मात्र".
+     *
+     * @throws \InvalidArgumentException If a string amount is invalid.
+     */
+    public static function words(int|string $amount, bool $matra = true): string
+    {
+        return NepaliWords::fromPaisa(Amount::parse($amount), $matra);
     }
 }
